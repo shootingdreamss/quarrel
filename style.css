@@ -1,0 +1,529 @@
+:root {
+  --bg-color: #ffffff;
+  --text-main: #37352f;
+  --text-muted: #787774;
+  --border-color: #e9e9e7;
+  --hover-bg: #f1f1ef;
+  --callout-bg: #f7f6f3;
+  --accent: #2eaadc;
+  --puasa-green: #2ecc71;
+  --puasa-bg: #eafaf1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding-bottom: 80px;
+}
+
+/* Cover Banner */
+.cover-container {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+  overflow: hidden;
+}
+
+.cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  transition: object-position 0.2s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.cover-controls {
+  position: absolute;
+  bottom: 12px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+.cover-container:hover .cover-controls {
+  opacity: 1;
+}
+
+.notion-btn {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.notion-btn:hover {
+  background: #ffffff;
+}
+
+/* Page Container */
+.page-container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.page-header {
+  margin-top: -42px;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 20px;
+}
+
+.page-icon {
+  font-size: 56px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: block;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.page-icon:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  outline: none;
+  letter-spacing: -0.02em;
+}
+
+/* Callout */
+.callout-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--callout-bg);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.callout-box p {
+  outline: none;
+  flex: 1;
+}
+
+/* Progress Bar */
+.progress-section {
+  margin-bottom: 24px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--border-color);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+/* Widgets Grid */
+.widgets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.widget-card {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 14px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.widget-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  gap: 6px;
+}
+
+.widget-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.badge {
+  background: var(--callout-bg);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Timer Specific Styling */
+.minute-adjuster {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--callout-bg);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.minute-adjuster button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0 3px;
+}
+
+.minute-adjuster button:hover {
+  color: var(--text-main);
+}
+
+.minute-adjuster input {
+  width: 34px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  outline: none;
+}
+
+.minute-adjuster input::-webkit-outer-spin-button,
+.minute-adjuster input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.timer-display {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+  margin: 4px 0 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}
+
+.timer-display.running {
+  color: var(--accent);
+}
+
+.widget-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.widget-actions button {
+  flex: 1;
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  background: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+
+.widget-actions button:hover {
+  background: var(--hover-bg);
+}
+
+.widget-actions .primary-timer-btn {
+  background: var(--text-main);
+  color: #ffffff;
+  border-color: var(--text-main);
+}
+
+.widget-actions .primary-timer-btn:hover {
+  background: #1f1e1b;
+}
+
+/* Kalender Puasa Daud */
+.calendar-widget {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 28px;
+  background: #fff;
+}
+
+.calendar-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.calendar-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.puasa-badge {
+  background: var(--puasa-bg);
+  color: #1e8449;
+  font-weight: 600;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.month-label {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 115px;
+  text-align: center;
+}
+
+.calendar-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-day {
+  aspect-ratio: 1 / 0.85;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.cal-day:hover:not(.empty) {
+  background: var(--hover-bg);
+}
+
+.cal-day.empty {
+  border: none;
+  cursor: default;
+}
+
+.cal-day.today {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.cal-day.fasting {
+  background: var(--puasa-bg);
+  border-color: var(--puasa-green);
+  color: #1e8449;
+  font-weight: 600;
+}
+
+.cal-day.fasting::after {
+  content: "🌙";
+  font-size: 10px;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+/* Sections & To-Do Items */
+.todo-section {
+  margin-bottom: 28px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  outline: none;
+}
+
+.delete-sec-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.todo-item:hover {
+  background: var(--hover-bg);
+}
+
+.todo-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 15px;
+  outline: none;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.delete-todo-btn {
+  opacity: 0;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.todo-item:hover .delete-todo-btn {
+  opacity: 1;
+}
+
+.add-todo-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding-left: 8px;
+}
+
+.add-todo-input {
+  flex: 1;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 4px 0;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  color: var(--text-main);
+}
+
+.add-todo-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.notion-ghost-btn {
+  background: none;
+  border: 1px dashed var(--border-color);
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.notion-ghost-btn:hover {
+  background: var(--hover-bg);
+  color: var(--text-main);
+}
+
+/* Free Notes */
+.notes-block h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.free-notes-area {
+  min-height: 120px;
+  background: var(--callout-bg);
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  white-space: pre-wrap;
+}
+
+.free-notes-area:empty:before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+}

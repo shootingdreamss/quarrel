@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Goals Workspace</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Cover Banner ala Notion -->
+  <div class="cover-container" id="coverContainer">
+    <img id="coverImage" src="" alt="Cover" class="cover-img hidden" />
+    <div class="cover-placeholder" id="coverPlaceholder"></div>
+    <div class="cover-controls">
+      <label for="coverUpload" class="notion-btn">🖼️ Change Cover</label>
+      <input type="file" id="coverUpload" accept=".jpg,.jpeg,.png,.jfif,image/jpeg,image/png" hidden />
+      <button id="repositionBtn" class="notion-btn hidden">↕️ Reposition</button>
+      <button id="removeCoverBtn" class="notion-btn hidden">✕ Remove</button>
+    </div>
+  </div>
+
+  <!-- Halaman Utama -->
+  <main class="page-container">
+    <!-- Ikon & Judul Editable -->
+    <div class="page-header">
+      <button id="pageIcon" class="page-icon" title="Klik untuk ganti ikon">🎯</button>
+      <h1 id="pageTitle" contenteditable="true" spellcheck="false">Goals: Liburan Semester & Tahun Depan</h1>
+    </div>
+
+    <!-- Callout Box ala Notion -->
+    <div class="callout-box">
+      <span class="callout-icon">💡</span>
+      <p id="calloutText" contenteditable="true" spellcheck="false">
+        Konsistensi kecil setiap hari (1–2 lembar buku, 5 menit workout) jauh lebih efektif daripada memaksakan diri di awal. Klik teks mana pun untuk mengedit!
+      </p>
+    </div>
+
+    <!-- Overall Progress Bar -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <span>Overall Progress</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Quick Widgets ala Notion (Timer + Vocab Counter) -->
+    <div class="widgets-grid">
+      <!-- Custom Adjustable Timer -->
+      <div class="widget-card timer-card">
+        <div class="widget-top">
+          <span>⏱️ Focus / Workout Timer</span>
+          <div class="minute-adjuster">
+            <button onclick="adjustMinutes(-1)" title="Kurangi 1 menit">-1</button>
+            <input type="number" id="customMinutes" value="5" min="1" max="180" onchange="setCustomMinutes(this.value)" />
+            <span>m</span>
+            <button onclick="adjustMinutes(1)" title="Tambah 1 menit">+1</button>
+          </div>
+        </div>
+        <div class="timer-display" id="timerDisplay">05:00</div>
+        <div class="widget-actions">
+          <button id="startPauseBtn" class="primary-timer-btn" onclick="toggleTimer()">▶ Start</button>
+          <button onclick="resetTimer()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Vocab Counter -->
+      <div class="widget-card">
+        <div class="widget-top">
+          <span>🇰🇷 Hafalan Vocab Bakor</span>
+          <span class="badge" id="vocabCountText">0 / 100</span>
+        </div>
+        <p class="widget-sub">Target: 5 kata baru per hari (20 hari tembus 100)</p>
+        <div class="widget-actions">
+          <button onclick="updateCounter('vocab', -5)">-5</button>
+          <button onclick="updateCounter('vocab', 1)">+1</button>
+          <button onclick="updateCounter('vocab', 5)">+5</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kalender Tracker Puasa Daud -->
+    <div class="calendar-widget">
+      <div class="calendar-header">
+        <div class="calendar-title-group">
+          <span>🌙 Kalender Puasa Daud (Target 2 Bulan)</span>
+          <span class="badge puasa-badge" id="puasaCountText">0 / 30 Hari</span>
+        </div>
+        <div class="calendar-nav">
+          <button class="notion-btn" onclick="autoFillPuasaDaud()" title="Otomatis tandai selang-seling 30 hari puasa mulai besok/hari ini">✨ Auto-Jadwal</button>
+          <button class="notion-btn" onclick="changeMonth(-1)">◀</button>
+          <span id="calendarMonthLabel" class="month-label">Desember 2026</span>
+          <button class="notion-btn" onclick="changeMonth(1)">▶</button>
+        </div>
+      </div>
+      <p class="calendar-hint">Klik tanggal di kalender untuk menandai hari puasa selesai, atau klik <b>✨ Auto-Jadwal</b> untuk membuat pola selang-seling otomatis.</p>
+      <div class="calendar-weekdays">
+        <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+      </div>
+      <div class="calendar-grid" id="puasaCalendarGrid"></div>
+    </div>
+
+    <!-- Daftar Kategori To-Do -->
+    <div id="sectionsContainer"></div>
+
+    <!-- Tombol Tambah Kategori Baru -->
+    <div class="add-section-wrapper">
+      <button id="addSectionBtn" class="notion-ghost-btn">+ Tambah Blok Kategori Baru</button>
+    </div>
+
+    <!-- Free Notes Block ala Notion -->
+    <div class="notes-block">
+      <h3>📝 Catatan & Evaluasi Bebas</h3>
+      <div id="freeNotes" class="free-notes-area" contenteditable="true" data-placeholder="Tulis ide konten IG, outline cerita, atau catatan evaluasi di sini..."></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
