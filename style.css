@@ -796,3 +796,40 @@ h1 {
   text-align: center;
   padding: 8px 0;
 }
+/* ================= LAYOUT 2 KOLOM (LOCK TINGGI) ================= */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start; /* Mencegah kalender ikut melar mengikuti to-do list */
+}
+
+.left-column,
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.calendar-widget {
+  margin-bottom: 0;
+  height: fit-content; /* Kunci tinggi kalender */
+}
+
+.free-notes-area {
+  min-height: 120px;
+  height: auto; /* Hanya memanjang saat diisi teks / enter */
+  overflow-wrap: break-word;
+}
+
+.notion-ghost-btn {
+  margin-bottom: 0;
+}
+
+/* Responsif di layar HP: otomatis jadi 1 kolom berurutan */
+@media (max-width: 768px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
