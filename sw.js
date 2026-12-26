@@ -1,4 +1,4 @@
-const CACHE_NAME = "notion-goals-v7";
+const CACHE_NAME = "notion-goals-v8";
 const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json"];
 
 self.addEventListener("install", (e) => {
