@@ -796,12 +796,20 @@ h1 {
   text-align: center;
   padding: 8px 0;
 }
-/* ================= LAYOUT 2 KOLOM (LOCK TINGGI) ================= */
+/* ================= PERBAIKAN LEBAR 50% : 50% ================= */
+.page-container {
+  max-width: 1120px; /* Diperlebar agar muat 2 kolom lega */
+  width: 94%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
 .main-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  align-items: start; /* Mencegah kalender ikut melar mengikuti to-do list */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* Benar-benar 50% : 50% */
+  gap: 24px;
+  align-items: start;
+  width: 100%;
 }
 
 .left-column,
@@ -810,16 +818,29 @@ h1 {
   flex-direction: column;
   gap: 20px;
   min-width: 0;
+  width: 100%;
 }
 
 .calendar-widget {
   margin-bottom: 0;
-  height: fit-content; /* Kunci tinggi kalender */
+  width: 100%;
+  height: fit-content;
+}
+
+.calendar-grid,
+.calendar-weekdays {
+  width: 100%;
+}
+
+.section-title-wrap {
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .free-notes-area {
   min-height: 120px;
-  height: auto; /* Hanya memanjang saat diisi teks / enter */
+  height: auto;
+  width: 100%;
   overflow-wrap: break-word;
 }
 
@@ -827,8 +848,8 @@ h1 {
   margin-bottom: 0;
 }
 
-/* Responsif di layar HP: otomatis jadi 1 kolom berurutan */
-@media (max-width: 768px) {
+/* Responsif di layar HP: otomatis jadi 1 kolom penuh */
+@media (max-width: 820px) {
   .main-layout {
     grid-template-columns: 1fr;
   }
