@@ -70,20 +70,31 @@
         </div>
       </div>
 
-      <!-- Vocab Counter -->
-      <div class="widget-card">
+      <!-- Vocab Counter & Input List -->
+      <div class="widget-card vocab-card">
         <div class="widget-top">
           <span>🇰🇷 Hafalan Vocab Bakor</span>
           <span class="badge" id="vocabCountText">0 / 100</span>
         </div>
-        <p class="widget-sub">Target: 5 kata baru per hari (20 hari tembus 100)</p>
-        <div class="widget-actions">
-          <button onclick="updateCounter('vocab', -5)">-5</button>
-          <button onclick="updateCounter('vocab', 1)">+1</button>
-          <button onclick="updateCounter('vocab', 5)">+5</button>
+        <p class="widget-sub">Target: 5 kata baru per hari (ketik langsung di bawah)</p>
+
+        <!-- Form Tambah Vocab -->
+        <form class="vocab-form" onsubmit="addVocab(event)">
+          <input type="text" id="vocabWordInput" placeholder="Hangul / Kata" required />
+          <input type="text" id="vocabMeaningInput" placeholder="Arti / Cara baca" required />
+          <button type="submit" class="vocab-add-btn" title="Tambah vocab">+</button>
+        </form>
+
+        <!-- Daftar Vocab yang Disimpan -->
+        <div id="vocabListContainer" class="vocab-list"></div>
+
+        <!-- Tombol Counter Manual (Opsional) -->
+        <div class="widget-actions" style="margin-top: 8px;">
+          <button type="button" onclick="updateCounter('vocab', -1)">-1</button>
+          <button type="button" onclick="updateCounter('vocab', 1)">+1</button>
+          <button type="button" onclick="toggleVocabList()" id="toggleVocabBtn">Sembunyikan</button>
         </div>
       </div>
-    </div>
 
     <!-- Kalender Tracker Puasa Daud -->
     <div class="calendar-widget">
