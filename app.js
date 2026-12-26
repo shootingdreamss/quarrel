@@ -650,3 +650,88 @@ document.addEventListener("DOMContentLoaded", () => {
     navigator.serviceWorker.register("sw.js");
   }
 });
+
+// ================= LOGIKA VOCAB BAKOR LIST =================
+if (!Array.isArray(appData.vocabList)) appData.vocabList = [];
+let showVocabList = true;
+
+function renderVocabList() {
+  const container = document.getElementById("vocabListContainer");
+  const countText = document.getElementById("vocabCountText");
+  if (!container) return;
+
+  // Hitung jumlah dari vocab yang dicentang atau counter manual
+  const memorizedCount = appData.vocabList.filter((v) => v.done).length;
+  const totalDisplay = Math.max(memorizedCount, appData.counters.vocab || 0);
+  if (countText) {
+    countText.innerText = `${totalDisplay} / 100`;
+  }
+
+  if (!showVocabList) {
+    container.style.display = "none";
+    return;
+  }
+  container.style.display = "flex";
+
+  if (appData.vocabList.length === 0) {
+    container.innerHTML = `<div class="vocab-empty">Belum ada vocab. Ketik kata Korea & artinya di atas!</div>`;
+    return;
+  }
+
+  container.innerHTML = appData.vocabList
+    .map(
+      (item, idx) => `
+      <div class="vocab-item ${item.done ? "memorized" : ""}">
+        <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleVocab(${idx})" />
+        <div class="vocab-text-wrap">
+          <div class="vocab-word">${item.word}</div>
+          <div class="vocab-meaning">${item.meaning}</div>
+        </div>
+        <button type="button" class="vocab-del-btn" onclick="deleteVocab(${idx})" title="Hapus">✕</button>
+      </div>
+    `
+    )
+    .join("");
+}
+
+function addVocab(e) {
+  e.preventDefault();
+  const wordInput = document.getElementById("vocabWordInput");
+  const meaningInput = document.getElementById("vocabMeaningInput");
+  const word = wordInput.value.trim();
+  const meaning = meaningInput.value.trim();
+  if (!word || !meaning) return;
+
+  appData.vocabList.unshift({
+    id: "v-" + Date.now(),
+    word,
+    meaning,
+    done: false
+  });
+  wordInput.value = "";
+  meaningInput.value = "";
+  saveData();
+  renderVocabList();
+}
+
+function toggleVocab(idx) {
+  appData.vocabList[idx].done = !appData.vocabList[idx].done;
+  saveData();
+  renderVocabList();
+}
+
+function deleteVocab(idx) {
+  appData.vocabList.splice(idx, 1);
+  saveData();
+  renderVocabList();
+}
+
+function toggleVocabList() {
+  showVocabList = !showVocabList;
+  const btn = document.getElementById("toggleVocabBtn");
+  if (btn) btn.innerText = showVocabList ? "Sembunyikan" : "Lihat List";
+  renderVocabList();
+}
+
+// Panggil otomatis saat halaman pertama kali dibuka
+renderVocabList();
